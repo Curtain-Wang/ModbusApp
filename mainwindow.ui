@@ -3991,7 +3991,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>功率电感4温度</string>
+                 <string>MMPT电流设置值</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -4059,7 +4059,7 @@ QLineEdit:disabled {
                  </font>
                 </property>
                 <property name="text">
-                 <string>℃</string>
+                 <string>A</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignCenter</set>
