@@ -2395,7 +2395,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>电池侧外侧电压</string>
+                 <string>高压侧外侧电压</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -2504,7 +2504,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>电池侧内侧电压</string>
+                 <string>高压侧内侧电压</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -2613,7 +2613,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>电池测电流</string>
+                 <string>高压侧电流</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -2719,7 +2719,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>电池侧功率</string>
+                 <string>高压侧功率</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -2825,7 +2825,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>逆变侧外侧电压</string>
+                 <string>低压侧外侧电压</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -2931,7 +2931,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>逆变侧内侧电压</string>
+                 <string>低压侧内侧电压</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -3037,7 +3037,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>逆变侧电流</string>
+                 <string>低压侧电流</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -3143,7 +3143,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>逆变侧功率</string>
+                 <string>低压侧功率</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -3221,324 +3221,6 @@ QLineEdit:disabled {
              </layout>
             </widget>
            </item>
-           <item row="4" column="1">
-            <widget class="QGroupBox" name="groupBox_29">
-             <property name="styleSheet">
-              <string notr="true">/* 内部GroupBox：虚线边框 */
-QGroupBox  {
-    border: 1px dashed #BBBBBB;
-    border-radius: 3px;
-    margin-top: 1ex;
-}</string>
-             </property>
-             <property name="title">
-              <string/>
-             </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_39" stretch="7,5,1">
-              <item>
-               <widget class="QLabel" name="label_68">
-                <property name="minimumSize">
-                 <size>
-                  <width>119</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>电感1电流值</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="bh">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit {
-    /* 苹果风格的数据展示LineEdit */
-    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
-    border-radius: 6px;                         /* 圆角，符合macOS设计 */
-    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
-    background-color: #FFFFFF;                 /* 白色背景 */
-    color: #333333;                            /* 深灰色文字，提高可读性 */
-    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
-    font-size: 14px;                           /* 默认字体大小 */
-    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
-    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
-
-    /* 只读状态下的特殊样式 */
-    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
-}
-
-/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
-QLineEdit:focus {
-    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
-    /* 如果作为纯展示框，也可以移除焦点边框变化 */
-    /* border: 1px solid #D0D0D0; */
-}
-
-/* 禁用状态下的样式 (如果用于展示不可变数据) */
-QLineEdit:disabled {
-    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
-    color: #333333;                            /* 禁用文字颜色 */
-    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
-}</string>
-                </property>
-                <property name="readOnly">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_69">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string/>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item row="4" column="2">
-            <widget class="QGroupBox" name="groupBox_30">
-             <property name="styleSheet">
-              <string notr="true">/* 内部GroupBox：虚线边框 */
-QGroupBox  {
-    border: 1px dashed #BBBBBB;
-    border-radius: 3px;
-    margin-top: 1ex;
-}</string>
-             </property>
-             <property name="title">
-              <string/>
-             </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_40" stretch="7,5,1">
-              <item>
-               <widget class="QLabel" name="label_70">
-                <property name="minimumSize">
-                 <size>
-                  <width>119</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>电感2电流值</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="verr">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit {
-    /* 苹果风格的数据展示LineEdit */
-    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
-    border-radius: 6px;                         /* 圆角，符合macOS设计 */
-    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
-    background-color: #FFFFFF;                 /* 白色背景 */
-    color: #333333;                            /* 深灰色文字，提高可读性 */
-    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
-    font-size: 14px;                           /* 默认字体大小 */
-    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
-    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
-
-    /* 只读状态下的特殊样式 */
-    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
-}
-
-/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
-QLineEdit:focus {
-    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
-    /* 如果作为纯展示框，也可以移除焦点边框变化 */
-    /* border: 1px solid #D0D0D0; */
-}
-
-/* 禁用状态下的样式 (如果用于展示不可变数据) */
-QLineEdit:disabled {
-    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
-    color: #333333;                            /* 禁用文字颜色 */
-    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
-}</string>
-                </property>
-                <property name="readOnly">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_71">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string/>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item row="3" column="3">
-            <widget class="QGroupBox" name="groupBox_15">
-             <property name="styleSheet">
-              <string notr="true">/* 内部GroupBox：虚线边框 */
-QGroupBox  {
-    border: 1px dashed #BBBBBB;
-    border-radius: 3px;
-    margin-top: 1ex;
-}</string>
-             </property>
-             <property name="title">
-              <string/>
-             </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_23" stretch="7,5,1">
-              <item>
-               <widget class="QLabel" name="label_48">
-                <property name="minimumSize">
-                 <size>
-                  <width>119</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>功率电感3温度</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="temp6">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit {
-    /* 苹果风格的数据展示LineEdit */
-    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
-    border-radius: 6px;                         /* 圆角，符合macOS设计 */
-    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
-    background-color: #FFFFFF;                 /* 白色背景 */
-    color: #333333;                            /* 深灰色文字，提高可读性 */
-    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
-    font-size: 14px;                           /* 默认字体大小 */
-    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
-    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
-
-    /* 只读状态下的特殊样式 */
-    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
-}
-
-/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
-QLineEdit:focus {
-    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
-    /* 如果作为纯展示框，也可以移除焦点边框变化 */
-    /* border: 1px solid #D0D0D0; */
-}
-
-/* 禁用状态下的样式 (如果用于展示不可变数据) */
-QLineEdit:disabled {
-    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
-    color: #333333;                            /* 禁用文字颜色 */
-    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
-}</string>
-                </property>
-                <property name="readOnly">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_55">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>℃</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
            <item row="3" column="2">
             <widget class="QGroupBox" name="groupBox_14">
              <property name="styleSheet">
@@ -3567,7 +3249,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>功率电感2温度</string>
+                 <string>BUCK_L温度</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -3673,7 +3355,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>功率电感1温度</string>
+                 <string>LLC_L温度</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -3742,536 +3424,6 @@ QLineEdit:disabled {
                 </property>
                 <property name="text">
                  <string>℃</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item row="4" column="3">
-            <widget class="QGroupBox" name="groupBox_31">
-             <property name="styleSheet">
-              <string notr="true">/* 内部GroupBox：虚线边框 */
-QGroupBox  {
-    border: 1px dashed #BBBBBB;
-    border-radius: 3px;
-    margin-top: 1ex;
-}</string>
-             </property>
-             <property name="title">
-              <string/>
-             </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_41" stretch="7,5,1">
-              <item>
-               <widget class="QLabel" name="label_72">
-                <property name="minimumSize">
-                 <size>
-                  <width>119</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>电感3电流值</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="iref">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit {
-    /* 苹果风格的数据展示LineEdit */
-    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
-    border-radius: 6px;                         /* 圆角，符合macOS设计 */
-    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
-    background-color: #FFFFFF;                 /* 白色背景 */
-    color: #333333;                            /* 深灰色文字，提高可读性 */
-    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
-    font-size: 14px;                           /* 默认字体大小 */
-    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
-    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
-
-    /* 只读状态下的特殊样式 */
-    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
-}
-
-/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
-QLineEdit:focus {
-    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
-    /* 如果作为纯展示框，也可以移除焦点边框变化 */
-    /* border: 1px solid #D0D0D0; */
-}
-
-/* 禁用状态下的样式 (如果用于展示不可变数据) */
-QLineEdit:disabled {
-    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
-    color: #333333;                            /* 禁用文字颜色 */
-    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
-}</string>
-                </property>
-                <property name="readOnly">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_73">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string/>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item row="5" column="0">
-            <widget class="QGroupBox" name="groupBox_8">
-             <property name="styleSheet">
-              <string notr="true">/* 内部GroupBox：虚线边框 */
-QGroupBox  {
-    border: 1px dashed #BBBBBB;
-    border-radius: 3px;
-    margin-top: 1ex;
-}</string>
-             </property>
-             <property name="title">
-              <string/>
-             </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_11" stretch="7,5,1">
-              <item>
-               <widget class="QLabel" name="label_21">
-                <property name="minimumSize">
-                 <size>
-                  <width>119</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>MPPT电流设置值</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="temp7">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit {
-    /* 苹果风格的数据展示LineEdit */
-    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
-    border-radius: 6px;                         /* 圆角，符合macOS设计 */
-    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
-    background-color: #FFFFFF;                 /* 白色背景 */
-    color: #333333;                            /* 深灰色文字，提高可读性 */
-    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
-    font-size: 14px;                           /* 默认字体大小 */
-    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
-    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
-
-    /* 只读状态下的特殊样式 */
-    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
-}
-
-/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
-QLineEdit:focus {
-    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
-    /* 如果作为纯展示框，也可以移除焦点边框变化 */
-    /* border: 1px solid #D0D0D0; */
-}
-
-/* 禁用状态下的样式 (如果用于展示不可变数据) */
-QLineEdit:disabled {
-    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
-    color: #333333;                            /* 禁用文字颜色 */
-    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
-}</string>
-                </property>
-                <property name="readOnly">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_22">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>A</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item row="4" column="0">
-            <widget class="QGroupBox" name="groupBox_19">
-             <property name="styleSheet">
-              <string notr="true">/* 内部GroupBox：虚线边框 */
-QGroupBox  {
-    border: 1px dashed #BBBBBB;
-    border-radius: 3px;
-    margin-top: 1ex;
-}</string>
-             </property>
-             <property name="title">
-              <string/>
-             </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_45" stretch="7,5,1">
-              <item>
-               <widget class="QLabel" name="label_78">
-                <property name="minimumSize">
-                 <size>
-                  <width>119</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>集群最大温度</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="max_temp">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit {
-    /* 苹果风格的数据展示LineEdit */
-    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
-    border-radius: 6px;                         /* 圆角，符合macOS设计 */
-    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
-    background-color: #FFFFFF;                 /* 白色背景 */
-    color: #333333;                            /* 深灰色文字，提高可读性 */
-    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
-    font-size: 14px;                           /* 默认字体大小 */
-    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
-    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
-
-    /* 只读状态下的特殊样式 */
-    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
-}
-
-/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
-QLineEdit:focus {
-    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
-    /* 如果作为纯展示框，也可以移除焦点边框变化 */
-    /* border: 1px solid #D0D0D0; */
-}
-
-/* 禁用状态下的样式 (如果用于展示不可变数据) */
-QLineEdit:disabled {
-    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
-    color: #333333;                            /* 禁用文字颜色 */
-    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
-}</string>
-                </property>
-                <property name="readOnly">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_79">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>℃</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item row="5" column="1">
-            <widget class="QGroupBox" name="groupBox_28">
-             <property name="styleSheet">
-              <string notr="true">/* 内部GroupBox：虚线边框 */
-QGroupBox  {
-    border: 1px dashed #BBBBBB;
-    border-radius: 3px;
-    margin-top: 1ex;
-}</string>
-             </property>
-             <property name="title">
-              <string/>
-             </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_15" stretch="7,5,1">
-              <item>
-               <widget class="QLabel" name="label_29">
-                <property name="minimumSize">
-                 <size>
-                  <width>119</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>PH</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="ph">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit {
-    /* 苹果风格的数据展示LineEdit */
-    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
-    border-radius: 6px;                         /* 圆角，符合macOS设计 */
-    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
-    background-color: #FFFFFF;                 /* 白色背景 */
-    color: #333333;                            /* 深灰色文字，提高可读性 */
-    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
-    font-size: 14px;                           /* 默认字体大小 */
-    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
-    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
-
-    /* 只读状态下的特殊样式 */
-    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
-}
-
-/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
-QLineEdit:focus {
-    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
-    /* 如果作为纯展示框，也可以移除焦点边框变化 */
-    /* border: 1px solid #D0D0D0; */
-}
-
-/* 禁用状态下的样式 (如果用于展示不可变数据) */
-QLineEdit:disabled {
-    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
-    color: #333333;                            /* 禁用文字颜色 */
-    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
-}</string>
-                </property>
-                <property name="readOnly">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_30">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string/>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignCenter</set>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item row="5" column="2">
-            <widget class="QGroupBox" name="groupBox_32">
-             <property name="styleSheet">
-              <string notr="true">/* 内部GroupBox：虚线边框 */
-QGroupBox  {
-    border: 1px dashed #BBBBBB;
-    border-radius: 3px;
-    margin-top: 1ex;
-}</string>
-             </property>
-             <property name="title">
-              <string/>
-             </property>
-             <layout class="QHBoxLayout" name="horizontalLayout_42" stretch="7,5,1">
-              <item>
-               <widget class="QLabel" name="label_74">
-                <property name="minimumSize">
-                 <size>
-                  <width>119</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string>BH</string>
-                </property>
-                <property name="alignment">
-                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLineEdit" name="fchg_rem_time">
-                <property name="enabled">
-                 <bool>false</bool>
-                </property>
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="styleSheet">
-                 <string notr="true">QLineEdit {
-    /* 苹果风格的数据展示LineEdit */
-    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
-    border-radius: 6px;                         /* 圆角，符合macOS设计 */
-    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
-    background-color: #FFFFFF;                 /* 白色背景 */
-    color: #333333;                            /* 深灰色文字，提高可读性 */
-    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
-    font-size: 14px;                           /* 默认字体大小 */
-    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
-    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
-
-    /* 只读状态下的特殊样式 */
-    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
-}
-
-/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
-QLineEdit:focus {
-    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
-    /* 如果作为纯展示框，也可以移除焦点边框变化 */
-    /* border: 1px solid #D0D0D0; */
-}
-
-/* 禁用状态下的样式 (如果用于展示不可变数据) */
-QLineEdit:disabled {
-    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
-    color: #333333;                            /* 禁用文字颜色 */
-    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
-}</string>
-                </property>
-                <property name="readOnly">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="label_75">
-                <property name="minimumSize">
-                 <size>
-                  <width>0</width>
-                  <height>31</height>
-                 </size>
-                </property>
-                <property name="font">
-                 <font>
-                  <pointsize>13</pointsize>
-                 </font>
-                </property>
-                <property name="text">
-                 <string/>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignCenter</set>
@@ -4418,7 +3570,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>散热器温度</string>
+                 <string>LLC_T温度</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -4524,7 +3676,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>环境温度</string>
+                 <string>低压侧MOS温度</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -4630,7 +3782,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>P侧MOS温度</string>
+                 <string>中间侧MOS温度</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -4736,7 +3888,7 @@ QGroupBox  {
                  </font>
                 </property>
                 <property name="text">
-                 <string>B侧MOS温度</string>
+                 <string>高压侧MOS温度</string>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
@@ -4805,6 +3957,536 @@ QLineEdit:disabled {
                 </property>
                 <property name="text">
                  <string>℃</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="3" column="3">
+            <widget class="QGroupBox" name="groupBox_19">
+             <property name="styleSheet">
+              <string notr="true">/* 内部GroupBox：虚线边框 */
+QGroupBox  {
+    border: 1px dashed #BBBBBB;
+    border-radius: 3px;
+    margin-top: 1ex;
+}</string>
+             </property>
+             <property name="title">
+              <string/>
+             </property>
+             <layout class="QHBoxLayout" name="horizontalLayout_45" stretch="7,5,1">
+              <item>
+               <widget class="QLabel" name="label_78">
+                <property name="minimumSize">
+                 <size>
+                  <width>119</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>最大温度</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="max_temp">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLineEdit {
+    /* 苹果风格的数据展示LineEdit */
+    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
+    border-radius: 6px;                         /* 圆角，符合macOS设计 */
+    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
+    background-color: #FFFFFF;                 /* 白色背景 */
+    color: #333333;                            /* 深灰色文字，提高可读性 */
+    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
+    font-size: 14px;                           /* 默认字体大小 */
+    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
+    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
+
+    /* 只读状态下的特殊样式 */
+    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
+}
+
+/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
+QLineEdit:focus {
+    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
+    /* 如果作为纯展示框，也可以移除焦点边框变化 */
+    /* border: 1px solid #D0D0D0; */
+}
+
+/* 禁用状态下的样式 (如果用于展示不可变数据) */
+QLineEdit:disabled {
+    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
+    color: #333333;                            /* 禁用文字颜色 */
+    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
+}</string>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_79">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>℃</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="4" column="0">
+            <widget class="QGroupBox" name="groupBox_29">
+             <property name="styleSheet">
+              <string notr="true">/* 内部GroupBox：虚线边框 */
+QGroupBox  {
+    border: 1px dashed #BBBBBB;
+    border-radius: 3px;
+    margin-top: 1ex;
+}</string>
+             </property>
+             <property name="title">
+              <string/>
+             </property>
+             <layout class="QHBoxLayout" name="horizontalLayout_39" stretch="7,5,1">
+              <item>
+               <widget class="QLabel" name="label_68">
+                <property name="minimumSize">
+                 <size>
+                  <width>119</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>LLC1电流值</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="bh">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLineEdit {
+    /* 苹果风格的数据展示LineEdit */
+    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
+    border-radius: 6px;                         /* 圆角，符合macOS设计 */
+    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
+    background-color: #FFFFFF;                 /* 白色背景 */
+    color: #333333;                            /* 深灰色文字，提高可读性 */
+    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
+    font-size: 14px;                           /* 默认字体大小 */
+    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
+    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
+
+    /* 只读状态下的特殊样式 */
+    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
+}
+
+/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
+QLineEdit:focus {
+    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
+    /* 如果作为纯展示框，也可以移除焦点边框变化 */
+    /* border: 1px solid #D0D0D0; */
+}
+
+/* 禁用状态下的样式 (如果用于展示不可变数据) */
+QLineEdit:disabled {
+    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
+    color: #333333;                            /* 禁用文字颜色 */
+    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
+}</string>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_69">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string/>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QGroupBox" name="groupBox_30">
+             <property name="styleSheet">
+              <string notr="true">/* 内部GroupBox：虚线边框 */
+QGroupBox  {
+    border: 1px dashed #BBBBBB;
+    border-radius: 3px;
+    margin-top: 1ex;
+}</string>
+             </property>
+             <property name="title">
+              <string/>
+             </property>
+             <layout class="QHBoxLayout" name="horizontalLayout_40" stretch="7,5,1">
+              <item>
+               <widget class="QLabel" name="label_70">
+                <property name="minimumSize">
+                 <size>
+                  <width>119</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>LLC2电流值</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="verr">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLineEdit {
+    /* 苹果风格的数据展示LineEdit */
+    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
+    border-radius: 6px;                         /* 圆角，符合macOS设计 */
+    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
+    background-color: #FFFFFF;                 /* 白色背景 */
+    color: #333333;                            /* 深灰色文字，提高可读性 */
+    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
+    font-size: 14px;                           /* 默认字体大小 */
+    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
+    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
+
+    /* 只读状态下的特殊样式 */
+    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
+}
+
+/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
+QLineEdit:focus {
+    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
+    /* 如果作为纯展示框，也可以移除焦点边框变化 */
+    /* border: 1px solid #D0D0D0; */
+}
+
+/* 禁用状态下的样式 (如果用于展示不可变数据) */
+QLineEdit:disabled {
+    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
+    color: #333333;                            /* 禁用文字颜色 */
+    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
+}</string>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_71">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string/>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="4" column="2">
+            <widget class="QGroupBox" name="groupBox_28">
+             <property name="styleSheet">
+              <string notr="true">/* 内部GroupBox：虚线边框 */
+QGroupBox  {
+    border: 1px dashed #BBBBBB;
+    border-radius: 3px;
+    margin-top: 1ex;
+}</string>
+             </property>
+             <property name="title">
+              <string/>
+             </property>
+             <layout class="QHBoxLayout" name="horizontalLayout_15" stretch="7,5,1">
+              <item>
+               <widget class="QLabel" name="label_29">
+                <property name="minimumSize">
+                 <size>
+                  <width>119</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>PH</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="ph">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLineEdit {
+    /* 苹果风格的数据展示LineEdit */
+    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
+    border-radius: 6px;                         /* 圆角，符合macOS设计 */
+    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
+    background-color: #FFFFFF;                 /* 白色背景 */
+    color: #333333;                            /* 深灰色文字，提高可读性 */
+    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
+    font-size: 14px;                           /* 默认字体大小 */
+    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
+    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
+
+    /* 只读状态下的特殊样式 */
+    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
+}
+
+/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
+QLineEdit:focus {
+    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
+    /* 如果作为纯展示框，也可以移除焦点边框变化 */
+    /* border: 1px solid #D0D0D0; */
+}
+
+/* 禁用状态下的样式 (如果用于展示不可变数据) */
+QLineEdit:disabled {
+    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
+    color: #333333;                            /* 禁用文字颜色 */
+    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
+}</string>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_30">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string/>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignCenter</set>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </widget>
+           </item>
+           <item row="4" column="3">
+            <widget class="QGroupBox" name="groupBox_32">
+             <property name="styleSheet">
+              <string notr="true">/* 内部GroupBox：虚线边框 */
+QGroupBox  {
+    border: 1px dashed #BBBBBB;
+    border-radius: 3px;
+    margin-top: 1ex;
+}</string>
+             </property>
+             <property name="title">
+              <string/>
+             </property>
+             <layout class="QHBoxLayout" name="horizontalLayout_42" stretch="7,5,1">
+              <item>
+               <widget class="QLabel" name="label_74">
+                <property name="minimumSize">
+                 <size>
+                  <width>119</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string>BH</string>
+                </property>
+                <property name="alignment">
+                 <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignVCenter</set>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLineEdit" name="fchg_rem_time">
+                <property name="enabled">
+                 <bool>false</bool>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="styleSheet">
+                 <string notr="true">QLineEdit {
+    /* 苹果风格的数据展示LineEdit */
+    border: 1px solid #D0D0D0;                  /* 浅灰色边框，模仿macOS的细边框 */
+    border-radius: 6px;                         /* 圆角，符合macOS设计 */
+    padding: 8px 12px;                         /* 内边距，提供舒适的阅读空间 */
+    background-color: #FFFFFF;                 /* 白色背景 */
+    color: #333333;                            /* 深灰色文字，提高可读性 */
+    font-family: &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, &quot;Lucida Grande&quot;, sans-serif; /* macOS系统字体栈 */
+    font-size: 14px;                           /* 默认字体大小 */
+    selection-background-color: #007AFF;       /* 选中文本高亮色 (macOS蓝色) */
+    selection-color: #FFFFFF;                  /* 选中文本颜色 (白色) */
+
+    /* 只读状态下的特殊样式 */
+    /* 注意：Qt中通常使用 setReadOnly(true) 来实现只读，但QSS可以定义其外观 */
+}
+
+/* 当LineEdit获得焦点时 (对于数据展示框，如果不需要焦点效果，可以省略或弱化) */
+QLineEdit:focus {
+    border: 1px solid #007AFF;                 /* 获得焦点时边框变为蓝色 */
+    /* 如果作为纯展示框，也可以移除焦点边框变化 */
+    /* border: 1px solid #D0D0D0; */
+}
+
+/* 禁用状态下的样式 (如果用于展示不可变数据) */
+QLineEdit:disabled {
+    background-color: #F5F5F7;                 /* macOS禁用元素背景色 */
+    color: #333333;                            /* 禁用文字颜色 */
+    border: 1px solid #E0E0E0;                 /* 禁用边框颜色 */
+}</string>
+                </property>
+                <property name="readOnly">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="label_75">
+                <property name="minimumSize">
+                 <size>
+                  <width>0</width>
+                  <height>31</height>
+                 </size>
+                </property>
+                <property name="font">
+                 <font>
+                  <pointsize>13</pointsize>
+                 </font>
+                </property>
+                <property name="text">
+                 <string/>
                 </property>
                 <property name="alignment">
                  <set>Qt::AlignCenter</set>
