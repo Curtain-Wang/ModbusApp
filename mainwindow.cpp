@@ -568,11 +568,7 @@ void MainWindow::refresh()
     ui->tel6->setText(QString::number(static_cast<float>(g_TelRegs[6] * 1.0 / qPow(10, g_TelRegsPows[6])), 'f', g_TelRegsPows[6]));
     ui->tel7->setText(QString::number(static_cast<float>(g_TelRegs[7] * 1.0 / qPow(10, g_TelRegsPows[7])), 'f', g_TelRegsPows[7]));
     ui->ph->setText(QString::number(static_cast<float>(g_TelRegs[8] * 1.0 / qPow(10, g_TelRegsPows[8])), 'f', g_TelRegsPows[8]));
-    ui->bh->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TelRegs[9]) * 1.0 / qPow(10, g_TelRegsPows[9])), 'f', g_TelRegsPows[9]));
-    ui->verr->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TelRegs[10]) * 1.0 / qPow(10, g_TelRegsPows[10])), 'f', g_TelRegsPows[10]));
-    ui->iref->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TelRegs[11]) * 1.0 / qPow(10, g_TelRegsPows[11])), 'f', g_TelRegsPows[11]));
-    ui->fchg_rem_time->setText(QString::number(static_cast<float>(g_TelRegs[12] * 1.0 / qPow(10, g_TelRegsPows[12])), 'f', g_TelRegsPows[12]));
-    ui->tel12->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TelRegs[12]) * 1.0 / qPow(10, g_TelRegsPows[12])), 'f', g_TelRegsPows[12]));
+    ui->bh->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TelRegs[12]) * 1.0 / qPow(10, g_TelRegsPows[12])), 'f', g_TelRegsPows[12]));
     //温度遥测
     ui->temp0->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TempTelRegs[0]) * 1.0 / qPow(10, g_TempTelRegsPows[0])), 'f', g_TempTelRegsPows[0]));
     ui->temp1->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TempTelRegs[1]) * 1.0 / qPow(10, g_TempTelRegsPows[1])), 'f', g_TempTelRegsPows[1]));
@@ -580,8 +576,6 @@ void MainWindow::refresh()
     ui->temp3->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TempTelRegs[3]) * 1.0 / qPow(10, g_TempTelRegsPows[3])), 'f', g_TempTelRegsPows[3]));
     ui->temp4->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TempTelRegs[4]) * 1.0 / qPow(10, g_TempTelRegsPows[4])), 'f', g_TempTelRegsPows[4]));
     ui->temp5->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TempTelRegs[5]) * 1.0 / qPow(10, g_TempTelRegsPows[5])), 'f', g_TempTelRegsPows[5]));
-    ui->temp6->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TempTelRegs[6]) * 1.0 / qPow(10, g_TempTelRegsPows[6])), 'f', g_TempTelRegsPows[6]));
-    ui->temp7->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TempTelRegs[7]) * 1.0 / qPow(10, g_TempTelRegsPows[7])), 'f', g_TempTelRegsPows[7]));
     ui->max_temp->setText(QString::number(static_cast<float>(static_cast<qint16>(g_TempTelRegs[8]) * 1.0 / qPow(10, g_TempTelRegsPows[8])), 'f', g_TempTelRegsPows[8]));
     if(g_StatRegs[4] < 7)
         ui->run_status->setText(g_RunStatus[g_StatRegs[4]]);
